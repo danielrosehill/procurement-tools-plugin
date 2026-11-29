@@ -443,6 +443,12 @@ Via the danielrosehill marketplace:
 /plugin install procurement-tools@danielrosehill
 ```
 
+## Complementary plugins
+
+- [`freight-vol-calculator`](https://github.com/danielrosehill/Freight-Vol-Calculator): Freight volume arithmetic from a product's external dimensions — retrieves and cross-checks dimensions from a supplier…
+- [`hardware-id-annotation`](https://github.com/danielrosehill/Claude-Hardware-ID-Annotation-Plugin): Identify and annotate hardware components from photos — circuit boards, motherboards, ICs — with overlays, datasheet…
+- [`hardware-spec-assembly`](https://github.com/danielrosehill/Claude-Hardware-Spec-Assembly-Plugin): Define hardware project BOMs with ESP32-first focus — onboarding captures location/vendors/on-hand gear, then skills…
+
 ## License
 
 MIT.
