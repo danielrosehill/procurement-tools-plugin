@@ -49,7 +49,7 @@ It is deliberately in one place. Do not restate it here; a second copy goes
 stale and then contradicts the first.
 
 If `shopping` is not installed, the roster at time of writing was `amazon-us`
-(Amazon.com US) and `aliexpress-israel-skills` (AliExpress Israel) — but check
+(Amazon.com US) and `aliexpress-shopper` (AliExpress Israel) — but check
 the live list rather than trusting that sentence.
 
 ## Carrying the answer back

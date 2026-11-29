@@ -422,7 +422,7 @@ def test_part_number_without_a_region_warns() -> None:
 # rfq
 # ---------------------------------------------------------------------------
 
-# Mirrors dsrholdings-rfq's schema/rfq.schema.json, which is
+# Mirrors dsrholdings-accounting's schema/rfq.schema.json, which is
 # additionalProperties:false. If that schema gains a field, this list is what
 # has to move first — an unknown key makes the renderer reject the document.
 RFQ_TOP = {"rfq_number", "date", "response_by", "buyer_reference", "currency",

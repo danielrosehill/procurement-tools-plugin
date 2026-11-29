@@ -72,7 +72,7 @@ tax treatment and stock data actually work.
 | Finding who stocks it locally, at what price, in stock when | **`shopping`** | [`Claude-Shopping-Plugin`](https://github.com/danielrosehill/Claude-Shopping-Plugin) |
 | Israeli retailers, Hebrew terms, Zap, ILS, parallel imports | **`israel-shopping`** | [`Claude-Israel-Shopping-Plugin`](https://github.com/danielrosehill/Claude-Israel-Shopping-Plugin) |
 | Amazon listings, Prime-aware delivery dates, seller identity | **`amazon`** | [`Claude-Amazon-Plugin`](https://github.com/danielrosehill/Claude-Amazon-Plugin) |
-| AliExpress in Israel — Choice, VAT and customs thresholds | **`aliexpress-israel-skills`** | [`Aliexpress-Israel-Skills`](https://github.com/danielrosehill/Aliexpress-Israel-Skills) |
+| AliExpress in Israel — Choice, VAT and customs thresholds | **`aliexpress-shopper`** | [`Aliexpress-Shopper`](https://github.com/danielrosehill/Aliexpress-Shopper) |
 | Assembling a full hardware build specification | **`hardware-spec-assembly`** | [`Claude-Hardware-Spec-Assembly-Plugin`](https://github.com/danielrosehill/Claude-Hardware-Spec-Assembly-Plugin) |
 | Certifying something against a published standard | **`spec-led-certification`** | [`spec-led-certification-plugin`](https://github.com/danielrosehill/spec-led-certification-plugin) |
 
@@ -295,7 +295,7 @@ Tests: `python3 tests/test_spec_tools.py` (offline, synthetic fixtures).
 
 `rfq-package` builds the document and nothing else. The JSON it emits conforms
 exactly to the input schema of
-[`dsrholdings-rfq`](https://github.com/danielrosehill/dsrholdings-rfq-plugin),
+[`dsrholdings-accounting`](https://github.com/danielrosehill/dsrholdings-accounting-plugin),
 which renders the branded PDF and sends it — that plugin owns supplier
 correspondence, and emailing a supplier gets confirmed each time rather than
 inherited from a previous approval. For an informal request, the JSON plus a

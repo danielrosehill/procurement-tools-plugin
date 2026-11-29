@@ -1,6 +1,6 @@
 ---
 name: rfq-package
-description: Assemble a request for quotation from a bill of materials — line descriptions a supplier can actually quote, substitution rules, delivery and terms, and the questions worth asking. Use when a shopping list is ready to go out to suppliers, when comparing quotes from several suppliers on the same basis, or when a purchase needs a supplier's input on what they carry. Produces a JSON RFQ document plus a plain-text version for an email body; branded PDF rendering and sending are handed to the dsrholdings-rfq plugin.
+description: Assemble a request for quotation from a bill of materials — line descriptions a supplier can actually quote, substitution rules, delivery and terms, and the questions worth asking. Use when a shopping list is ready to go out to suppliers, when comparing quotes from several suppliers on the same basis, or when a purchase needs a supplier's input on what they carry. Produces a JSON RFQ document plus a plain-text version for an email body; branded PDF rendering and sending are handed to the dsrholdings-accounting plugin.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3 *), Bash(ls *), Bash(cat *), Bash(mkdir *), Bash(date *)
 ---
 
@@ -105,9 +105,9 @@ carry to the next.
 
 **Rendering and sending are handled elsewhere.** The generated JSON conforms
 exactly to the input schema of the
-[`dsrholdings-rfq`](https://github.com/danielrosehill/dsrholdings-rfq-plugin)
+[`dsrholdings-accounting`](https://github.com/danielrosehill/dsrholdings-accounting-plugin)
 plugin, which renders a branded PDF and sends it from the business address. Hand
-over to `dsrholdings-rfq:create-rfq` / `:send-rfq` for anything going out under
+over to `dsrholdings-accounting:create-rfq` / `:send-rfq` for anything going out under
 the business identity.
 
 That schema is `additionalProperties: false`, so nothing procurement-tools
@@ -124,6 +124,6 @@ attachment.
 
 ## Hands off to
 
-- `dsrholdings-rfq:create-rfq` — branded PDF and supplier correspondence.
+- `dsrholdings-accounting:create-rfq` — branded PDF and supplier correspondence.
 - `evaluation-matrix` — for judging a supplier's proposed alternative against the spec instead of taking their word for it.
 - `price-scan` — the retail-side counterpart. A price scan asks what a marketplace charges today; an RFQ asks a supplier what they will charge you.

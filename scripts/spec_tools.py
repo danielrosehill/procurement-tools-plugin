@@ -900,12 +900,12 @@ def validate_bom(bom: Any, spec: dict | None, p: Problems) -> None:
 
 
 # ---------------------------------------------------------------------------
-# rfq — emit the JSON that dsrholdings-rfq renders
+# rfq — emit the JSON that dsrholdings-accounting renders
 # ---------------------------------------------------------------------------
 
 def bom_to_rfq(bom: dict, vendor: str, number: str, *, group: str | None = None,
                targets: bool = False, questions: list[str] | None = None) -> dict:
-    """Project a BOM onto the dsrholdings-rfq input schema.
+    """Project a BOM onto the dsrholdings-accounting input schema.
 
     That schema is `additionalProperties: false`, so nothing procurement-tools
     specific may be smuggled into the document — line provenance stays in the
@@ -1038,7 +1038,7 @@ def main() -> int:
     s.add_argument("bom")
     s.add_argument("--spec")
 
-    s = sub.add_parser("rfq", help="project a BOM onto the dsrholdings-rfq input schema")
+    s = sub.add_parser("rfq", help="project a BOM onto the dsrholdings-accounting input schema")
     s.add_argument("bom")
     s.add_argument("--vendor", required=True)
     s.add_argument("--number", required=True, help="RFQ-YYYY-NNN")

@@ -24,7 +24,7 @@ consumed by others, and joined to the rest by **ids that are never reused**.
 | `evaluation/matrix.md` | `spec_tools.py matrix` | — | **Generated.** The conformance matrix and what it says about the field. One per variant. |
 | `evaluation/recommendation.md` | `market-evaluator` | — | The ranked call: top three with price and sourcing, then category picks. One per variant. |
 | `bom.yaml` | `bom-build` | `schema/bom.schema.json` | Line items with stable `LINE-nnn` ids. |
-| `rfq/RFQ-YYYY-NNN.json` | `rfq-package` | *external — see below* | Supplier request, in the `dsrholdings-rfq` renderer's input shape. |
+| `rfq/RFQ-YYYY-NNN.json` | `rfq-package` | *external — see below* | Supplier request, in the `dsrholdings-accounting` renderer's input shape. |
 | `price-watchlist.yaml`, `data/price-scans/` | `price-scan` | `examples/price-watchlist.example.yaml` | What it costs delivered, today. |
 | `reports/<kind>-YYYY-MM-DD.{md,typ,pdf}` | `procurement-report` | — | The dated deliverable. Never overwritten. Markdown twin always exists; PDF only if Typst is present. |
 | `reports/base.typ` | `procurement-report` | — | Copy of the shared styling, so the workspace recompiles without the plugin. |
@@ -152,7 +152,7 @@ makes parallel evaluation safe without coordination.
 ## External coupling: the RFQ schema
 
 `spec_tools.py rfq` emits JSON conforming to
-[`dsrholdings-rfq`](https://github.com/danielrosehill/dsrholdings-rfq-plugin)'s
+[`dsrholdings-accounting`](https://github.com/danielrosehill/dsrholdings-accounting-plugin)'s
 `schema/rfq.schema.json`, so the output can be rendered to a branded PDF without
 a translation step.
 
@@ -163,4 +163,4 @@ requires adding it to the renderer's schema first**, or the document is
 rejected. `tests/test_spec_tools.py` pins the permitted key sets; if the
 upstream schema changes, that test is what has to move.
 
-Verified against `dsrholdings-rfq` schema as of 2026-09-01.
+Verified against `dsrholdings-accounting` schema as of 2026-09-01.
