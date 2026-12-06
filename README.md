@@ -74,7 +74,7 @@ tax treatment and stock data actually work.
 | Amazon listings, Prime-aware delivery dates, seller identity | **`amazon`** | [`Claude-Amazon-Plugin`](https://github.com/danielrosehill/Claude-Amazon-Plugin) |
 | AliExpress in Israel — Choice, VAT and customs thresholds | **`aliexpress-shopper`** | [`Aliexpress-Shopper`](https://github.com/danielrosehill/Aliexpress-Shopper) |
 | Assembling a full hardware build specification | **`hardware-spec-assembly`** | [`Claude-Hardware-Spec-Assembly-Plugin`](https://github.com/danielrosehill/Claude-Hardware-Spec-Assembly-Plugin) |
-| Certifying something against a published standard | **`spec-led-certification`** | [`spec-led-certification-plugin`](https://github.com/danielrosehill/spec-led-certification-plugin) |
+| Certifying something against a published standard | **`professional-development`** | [`spec-led-certification-plugin`](https://github.com/danielrosehill/spec-led-certification-plugin) |
 
 The halves are designed to be installed together. Once a question narrows from "what
 should I buy" to "how does *this shop* work", the `marketplace-handoff` skill routes it
