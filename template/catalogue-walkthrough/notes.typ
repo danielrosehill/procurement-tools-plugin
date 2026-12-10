@@ -44,7 +44,7 @@ SKUs marked † were heard in the dictation but not confirmed on a photo.]
 
 // ---- Quick list
 = At a glance
-#table(columns: (auto, 1fr, auto, auto, auto), stroke: 0.3pt + gray, inset: 4pt,
+#table(columns: (9%, 31%, 20%, 28%, 12%), stroke: 0.3pt + gray, inset: 4pt,
   table.header([*Page*], [*Item*], [*SKU*], [*Price*], [*Verdict*]),
   ..items.map(it => (
     page-label(it), [#it.item],
