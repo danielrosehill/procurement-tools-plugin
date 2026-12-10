@@ -170,6 +170,11 @@ All model-invocable, so a subagent can reach for them mid-task.
 - **`bom-build`** — a shopping list written as requirements rather than products.
 - **`rfq-package`** — a BOM projected onto a supplier request.
 
+**Catalogue walk-through** — reading a printed B2B catalogue with a voice recorder running and a phone camera to hand.
+
+- **`catalogue-walkthrough`** — dictation + page photos → `notes/items.yaml` (page, SKU, price, your comment, verdict, who it's for) → a notes PDF. Transcription, vision on each photo, and an agent joining them on page number and SKU. Scripts in `scripts/catalogue/`, PDF template in `template/catalogue-walkthrough/`. Worked example: [AI-Catalogue-Walkthrough](https://github.com/danielrosehill/AI-Catalogue-Walkthrough).
+- **`catalogue-picks`** — one person's, room's or project's slice of a walk-through as a page-ordered read-out list; also finds a half-remembered item in the transcripts.
+
 **Quote loop** — getting real quotes from sellers who have to be asked. See [Quote loop](#quote-loop).
 
 - **`quote-loop`** — the orchestrator: research, shortlist, contact, check replies, follow up, compare, repeat until there's a good option.
