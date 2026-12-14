@@ -6,6 +6,10 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(cat *), Bash(date *), Bash(gi
 
 # Contact sellers
 
+> For B2B vendors who quote in writing, use `written-rfq` instead: a short
+> email carrying the requirements sheet or SKU. This skill is the WhatsApp
+> recommendation ask for consumer shops.
+
 First contact with shortlisted sellers: ask for their recommendation and a
 checkable quote, in a short message in the seller's language, on the channel
 they actually answer. Step 3 of the `quote-loop`. Absorbs

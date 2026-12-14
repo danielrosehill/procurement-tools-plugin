@@ -19,7 +19,11 @@
         "body": {
           "session": "default",
           "chatId": "<international digits>@c.us",
-          "file": { "mimetype": "image/jpeg", "filename": "<name>", "url": "<staged url>" },
+          "file": {
+            "mimetype": "image/jpeg",
+            "filename": "<name>",
+            "url": "<staged url>"
+          },
           "caption": "<caption from the reference media table>",
           "reply_to": "<seller message id, when answering a request>"
         },
@@ -31,7 +35,13 @@
       "call_via": null,
       "search_tool": "gmail_search_messages",
       "thread_tool": "gmail_get_threads",
-      "send_tool": "gmail_send_message"
+      "send_tool": "gmail_send_message",
+      "cc": [
+        "partner@example.com"
+      ],
+      "from_name": "Your Name",
+      "include_signature": false,
+      "format": "html"
     },
     "voicemail": {
       "email_query": "newer_than:3d subject:\"Voicemail\"",
@@ -42,6 +52,22 @@
       "reputable_only": true,
       "new_only": true
     },
-    "send_without_review": false
+    "send_without_review": false,
+    "contacts": {
+      "call_via": null,
+      "search_tool": "contacts_search",
+      "create_tool": "contacts_create",
+      "get_tool": "contacts_get",
+      "update_tool": "contacts_update",
+      "book": "personal"
+    },
+    "email_finder": {
+      "tool": null,
+      "notes": "Optional domain email finder (e.g. a Hunter.io MCP). Results graded D unless verified."
+    },
+    "browser": {
+      "tool": "claude-in-chrome",
+      "notes": "Real browser for contact forms, Google with hl/gl, and reverse image search."
+    }
   }
 }

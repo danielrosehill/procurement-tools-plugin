@@ -180,6 +180,7 @@ All model-invocable, so a subagent can reach for them mid-task.
 - **`quote-loop`** — the orchestrator: research, shortlist, contact, check replies, follow up, compare, repeat until there's a good option.
 - **`vendor-identification`** — the discovery step: who could supply this need (shops, importers, chains, specialists, local workshops for made-to-order jobs), as a ranked candidate table.
 - **`seller-shortlist`**, **`contact-sellers`**, **`check-replies`**, **`quote-compare`** — its steps, each usable alone.
+- **RFQ mode** for B2B vendors ("I'm looking for X in Israel"): **`spec-brief`**, **`reverse-image-search`**, **`find-contact-route`**, **`written-rfq`**, **`submit-contact-form`**, **`rfq-from-link`**, **`save-vendor-contacts`**.
 
 **Everything else:**
 
@@ -374,6 +375,13 @@ It absorbs `israel-shopping`'s `ask-store` skill: the Hebrew template, channel o
 | `seller-shortlist` | Reputable sellers only (manufacturer or official importer, chains, established specialists with company details); drops aggregator storefronts, dropshippers, used-only sellers and the user's exclusions; dedupes against the contact log by operator, so sister brands count once; hands off to the locale's reputation skill. |
 | `contact-sellers` | First contact in the local language: recommendation, then stock, price, delivery, condition (new and sealed) and fit. Varied wording per seller (bulk copy-paste gets WhatsApp accounts banned). Attaches the workspace's `first_contact` reference media for made-to-order, workshop or "recommend me" enquiries (not for a plain stock or price check). Logged at send time with the message or thread ID. Drafts for approval unless the user asked or the overlay says otherwise. |
 | `check-replies` | One pass over every channel: messaging app, email threads plus replies from new addresses, voicemail-to-email. Answers from the spec, sends `on_request` reference media as a quoted reply when a seller asks for a photo, drawing or measurements, never commits to an order. Chases once. Grades responsiveness, knowledge 1–5, straightness, tone, verdict. |
+| `spec-brief` | One-page requirements sheet a supplier can price in a minute: SKU or product link if known, else ranked must-haves with numbers (deal-breaker first), an explicit "not needed" line, quantity, delivery city and deadline, private/business buyer. Plus a ≤6-line local-language block that every message is cut from. Principle: the more specific (SKU > link > numbers > words), the better the replies. |
+| `written-rfq` | Short quote request by email for B2B vendors: one line of context, the spec block or SKU, one ask (price incl. VAT delivered + lead time). Under ~80 words, no questionnaire; other facts go in a one-line follow-up to vendors worth pursuing. Right-to-left HTML for Hebrew (dir=rtl blocks, LTR spans for numbers/SKUs/phones), overlay CC, doubtful addresses backed by the site form in the same pass, bounce check. |
+| `find-contact-route` | `scripts/contact_route.py` reads the vendor's own site (contact/about/terms pages, legacy windows-1255 decoding) for emails, WhatsApp, phones and forms; grades each route A–D (own domain → free mail on site → repaired / near-duplicate / third-party → guessed) and escalates through browser, search and an optional email-finder. Flags the same operator under two brands. |
+| `submit-contact-form` | Quote request through the vendor's website in a real browser: product-page enquiry form first, then contact form, then quote cart. Summary in the name field when there's no message field; consent boxes (privacy vs marketing) only with the user's per-form yes; success means a thank-you page or message, not a JS alert. |
+| `rfq-from-link` | The user drops links or phone screenshots mid-search; each becomes a complete job: read product, SKU and price, dedupe, one-line fit check, product-specific RFQ, form backup, contact saved, logged. |
+| `reverse-image-search` | Photo → model/SKU, local-language term variants (primary marked) and first local sellers via Google Lens (hl/gl biased), Bing Visual Search and Yandex. Crops and says so before uploading. |
+| `save-vendor-contacts` | Every vendor contacted becomes a deduped business card in the user's address book (overlay `contacts` tools): phones, email, website, product page, address, and a note with the ask, the quote and the status, updated as replies arrive. |
 | `quote-compare` | Ranks confirmed offers on total delivered price, warranty, condition, lead time, seller verdict and constraint fit; names the best option and what's still unconfirmed. |
 
 **Locale profiles** (`locales/<locale>.json`): channel order, language, business days and hours, search idiom, vendor-discovery channels (`vendor_identification`: query and commercial-word ladder, aggregators, chains, directories, trade nouns, importer lookup, warnings), reputation skill, message templates and cultural notes. Ships `israel` (WhatsApp first, Hebrew, Sun–Thu plus Friday mornings, `<item> site:il מחיר`, `israel-shopping:store-reputation`) and `default`. Add a locale by copying `default.json`.
@@ -403,6 +411,11 @@ Private settings live outside any repo, at
 | `email.search_tool` / `email.thread_tool` / `email.send_tool` | string | Your email search, batch thread read and send tools (e.g. a Gmail MCP). |
 | `email.call_via` | string or null | As `messaging.call_via`. |
 | `voicemail.email_query` | string | Mail search query that finds voicemail-to-email messages. Omit the block if you have none. |
+| `email.cc` | string[] | Addresses copied on every written RFQ (e.g. a partner). |
+| `email.from_name` / `email.include_signature` / `email.format` | string / bool / string | Sender display name; whether to append the mailbox signature; `html` for right-to-left languages. |
+| `contacts.search_tool` / `create_tool` / `get_tool` / `update_tool` / `call_via` / `book` | string | Address-book tools for `save-vendor-contacts`. |
+| `email_finder.tool` | string or null | Optional domain email finder (e.g. Hunter.io) for `find-contact-route`. |
+| `browser.tool` | string | Real browser for forms, local Google and reverse image search. |
 | `excluded_sellers` | string[] | Sellers never to shortlist (matched on brand, operator and domain). |
 | `default_constraints.reputable_only` | bool | Default `true`. |
 | `default_constraints.new_only` | bool | Default `true`: new and sealed only, no display or outlet stock. |

@@ -1,6 +1,6 @@
 ---
 name: quote-loop
-description: Get quotes from sellers until there is a good option: research, shortlist, contact, check replies, follow up, compare, repeat
+description: End-to-end sourcing - "I'm looking for X in Israel" (or any locale) to quotes in hand. Spec brief, local search vocabulary (and reverse image search from a photo), vendor discovery, short quote requests by email, WhatsApp or website form, contacts saved, replies checked and followed up, quotes compared, repeat until there is a good option
 allowed-tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(cat *), Bash(ls *), Bash(date *), Bash(TZ=*), Bash(git *)
 ---
 
@@ -41,6 +41,26 @@ Record the purchase's constraints (reputable only, new only, excluded sellers)
 in the workspace's `CLAUDE.md` or the log header, so every later session and
 scheduled check applies the same ones.
 
+## Two modes
+
+- **Ask mode** (retail, consumer shops): short WhatsApp messages asking for a
+  recommendation and a price. `contact-sellers`.
+- **RFQ mode** (B2B, industrial, distributors, manufacturers): short written
+  quote requests by email, backed by the vendor's website form when the address
+  is doubtful. `written-rfq`, `submit-contact-form`. Most specialist items
+  (trolleys, shelving, workshop and storage equipment) are RFQ mode.
+
+Pick by who sells it; a round can mix both.
+
+## Start: "I'm looking for X in <country>"
+
+0. **Make it specific.** `spec-brief` writes the one-page requirements sheet.
+   From a photo, run `reverse-image-search` first to get a model and the local
+   term. Collect 3-5 local term variants (the user often knows the trade
+   word; ask once if the first searches are thin) and mark the one that returns
+   the most on-target results. Create the workspace if there isn't one
+   (`new-workspace` / `workspace-folder`).
+
 ## The loop
 
 1. **Research:** `vendor-identification`. Frames the need as local search
@@ -52,12 +72,16 @@ scheduled check applies the same ones.
 2. **Shortlist and dedupe:** `seller-shortlist`. Reputable sellers only,
    condition filter, exclusions, one row per operator, nobody already
    contacted.
-3. **Contact:** `contact-sellers`. Channel order per locale, varied wording,
-   logged at send time with the message or thread ID.
+3. **Contact:** route per vendor with `find-contact-route`, then
+   `contact-sellers` (ask mode) or `written-rfq` (RFQ mode); doubtful addresses
+   also get `submit-contact-form`. Logged at send time with the message or
+   thread ID. Then `save-vendor-contacts`. Links the user drops mid-round go
+   through `rfq-from-link`.
 4. **Check replies:** `check-replies` across every configured channel.
-5. **Follow up:** inside `check-replies`: answer questions from the spec, ask
-   what's needed to confirm price, stock, condition, fit and delivery. Chase
-   once at most.
+5. **Follow up:** inside `check-replies`: answer questions from the spec, and
+   ask only for the one or two facts still missing (usually delivery cost or
+   whether the deal-breaker is met), in one or two lines. Only for vendors whose
+   price is worth pursuing. Chase once at most.
 6. **Compare:** `quote-compare` once two or more offers are confirmed, or when
    one confirmed offer might already be good enough.
 7. **Decide:** if there's a good option, put it to the user. If not (too few

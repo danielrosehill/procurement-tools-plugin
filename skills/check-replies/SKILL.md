@@ -118,6 +118,21 @@ When run on a schedule or by `quote-loop`: report **only** if a seller replied
 with substance or the best option changed. A check with nothing new stays
 silent.
 
+## Search wide, not only by thread
+
+- Vendors reply from a different address than the one written to (form
+  submissions forwarded from `office@` to `sales@`, personal addresses,
+  helpdesk systems), often as a new thread ("FW: new message from the website").
+  Search by every contacted vendor's **domain** and by the subject keyword, not
+  only by thread ID.
+- Look for **bounces** (`mailer-daemon`, "Delivery Status Notification") to the
+  round's addresses; hand each to `find-contact-route` and resend.
+- Price normalisation: record whether a quoted price is **+ VAT** (`+ מע"מ`)
+  and the delivery charge separately, so `quote-compare` compares delivered,
+  VAT-inclusive totals.
+- Declines ("we only sell to institutions", "no closed version"): one-line
+  thanks, close the row, update the contact note.
+
 ## Data storage
 
 Reads the user overlay (read-only) and the plugin's locale profiles. Writes only

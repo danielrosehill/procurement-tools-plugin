@@ -13,7 +13,9 @@
   "phone": {
     "international_prefix": "972",
     "to_international": "Drop the leading 0 and prefix 972: 052-123-4567 -> 972521234567.",
-    "mobile_prefixes": ["05"],
+    "mobile_prefixes": [
+      "05"
+    ],
     "notes": "A 05x mobile on a contact page is usually WhatsApp. Some stores run WhatsApp Business on a 02/03/04/08/09 landline; the site's WhatsApp button shows which."
   },
   "channel_order": [
@@ -25,18 +27,54 @@
         "a WhatsApp Business landline shown by the site's WhatsApp button"
       ]
     },
-    {"channel": "email", "find": ["the contact page", "the footer", "the terms / privacy page (often has the company email and ח.פ.)"]},
-    {"channel": "site_chat", "find": ["chat widget on the site"]},
-    {"channel": "phone", "find": ["contact page"], "notes": "Give the user a call script; the agent does not phone."}
+    {
+      "channel": "email",
+      "find": [
+        "the contact page",
+        "the footer",
+        "the terms / privacy page (often has the company email and ח.פ.)"
+      ]
+    },
+    {
+      "channel": "site_chat",
+      "find": [
+        "chat widget on the site"
+      ]
+    },
+    {
+      "channel": "phone",
+      "find": [
+        "contact page"
+      ],
+      "notes": "Give the user a call script; the agent does not phone."
+    }
   ],
   "business_hours": {
     "days": {
-      "sun": ["09:00", "17:00"],
-      "mon": ["09:00", "17:00"],
-      "tue": ["09:00", "17:00"],
-      "wed": ["09:00", "17:00"],
-      "thu": ["09:00", "17:00"],
-      "fri": ["09:00", "13:00"],
+      "sun": [
+        "09:00",
+        "17:00"
+      ],
+      "mon": [
+        "09:00",
+        "17:00"
+      ],
+      "tue": [
+        "09:00",
+        "17:00"
+      ],
+      "wed": [
+        "09:00",
+        "17:00"
+      ],
+      "thu": [
+        "09:00",
+        "17:00"
+      ],
+      "fri": [
+        "09:00",
+        "13:00"
+      ],
       "sat": null
     },
     "notes": "Approximate. Friday is mornings only, Saturday (Shabbat) closed. Expect closures on Jewish holidays and their eves.",
@@ -44,7 +82,10 @@
   },
   "search": {
     "first_query": "<item or model> site:il מחיר",
-    "fallback_terms": ["במלאי", "יבואן"],
+    "fallback_terms": [
+      "במלאי",
+      "יבואן"
+    ],
     "notes": "If results are thin, swap מחיר for במלאי (in stock) or יבואן (importer). The built-in web search is US-biased and often ignores site:, so run these in Google through a real browser or a search API that honours site:. For a full product search hand off to israel-shopping:find-product."
   },
   "vendor_identification": {
@@ -135,7 +176,8 @@
       "Landline numbers (02, 03, 04, 08, 09, 072, 073, 077) often have no WhatsApp. Mark them 'call or email', not 'WhatsApp', unless the site's WhatsApp button shows the number.",
       "KSP and Ivory items: run israel-shopping:ksp-branch-stock / ivory-branch-stock (by item id, e.g. --branch ירושלים) before contacting the store; stock differs by branch."
     ],
-    "reputation_skill": "israel-shopping:store-reputation"
+    "reputation_skill": "israel-shopping:store-reputation",
+    "term_variants_notes": "Trades use several names for one item (e.g. עגלת רשת / עגלת כלוב / עגלת ליקוט / עגלת כלוב מאובטח). Search each, keep the one with the most on-target results as primary. Google with hl=he&gl=il in a real browser; udm=28 for Shopping results."
   },
   "reputation_skill": "israel-shopping:store-reputation",
   "reputable_signals": [
@@ -153,9 +195,32 @@
   ],
   "condition_terms": {
     "new_sealed": "חדש באריזה סגורה",
-    "exclude": ["תצוגה", "אאוטלט", "מציאון", "החזרה", "מחודש", "אריזה פגומה"]
+    "exclude": [
+      "תצוגה",
+      "אאוטלט",
+      "מציאון",
+      "החזרה",
+      "מחודש",
+      "אריזה פגומה"
+    ]
   },
-  "media_request_phrases": ["תשלח תמונה", "תשלחי תמונה", "שלח תמונה", "אפשר תמונה", "יש תמונה", "תמונה של", "תמונות", "צילום", "תוכנית", "תוכניות", "שרטוט", "סקיצה", "מידות", "מה המידות", "איך זה נראה"],
+  "media_request_phrases": [
+    "תשלח תמונה",
+    "תשלחי תמונה",
+    "שלח תמונה",
+    "אפשר תמונה",
+    "יש תמונה",
+    "תמונה של",
+    "תמונות",
+    "צילום",
+    "תוכנית",
+    "תוכניות",
+    "שרטוט",
+    "סקיצה",
+    "מידות",
+    "מה המידות",
+    "איך זה נראה"
+  ],
   "templates": {
     "first_contact": [
       "שלום, אני מחפש/ת <מוצר> ל<שימוש בשורה אחת>, תקציב בערך <₪>.\nמה הייתם ממליצים? שוקל/ת את <דגם>, יש אצלכם במלאי?\nחדש באריזה סגורה? כמה עולה משלוח ל<עיר> ותוך כמה ימים?\nתודה!",
@@ -170,7 +235,10 @@
       "תודה רבה! אחזור אליכם לגבי ההזמנה.",
       "מעולה, תודה. אעדכן בהקדם."
     ],
-    "reference_media_caption": ["זה המצב היום, אולי יעזור לכם להמליץ: <תיאור קצר>", "ככה זה נראה כרגע: <תיאור קצר>"],
+    "reference_media_caption": [
+      "זה המצב היום, אולי יעזור לכם להמליץ: <תיאור קצר>",
+      "ככה זה נראה כרגע: <תיאור קצר>"
+    ],
     "notes": "Templates are starting points. Vary the wording for every seller: identical bulk messages to strangers get WhatsApp accounts banned."
   },
   "cultural_notes": [
@@ -179,5 +247,53 @@
     "Domestic delivery is often unreliable: missed windows, rescheduled drop-offs, 'in stock' listings that are not on the shelf. Get stock and delivery time confirmed in writing.",
     "Prefer the option that is right first time over the cheapest one that might be. Do not recommend a 'buy it, return it if it doesn't work' gamble from an Israeli store.",
     "Staff often reply from a personal Gmail or WhatsApp number rather than the store's address."
-  ]
+  ],
+  "written_rfq": {
+    "language": "he",
+    "direction": "rtl",
+    "subject_pattern": "בקשת הצעת מחיר: <פריט / מק\"ט> – <דרישה מכרעת>, משלוח ל<עיר>",
+    "template_html": "<div dir=\"rtl\" lang=\"he\" style=\"direction:rtl;text-align:right;font-family:Arial,sans-serif;font-size:15px;line-height:1.6\"><p dir=\"rtl\">שלום,</p><p dir=\"rtl\">נשמח להצעת מחיר על <b><פריט או מק\"ט></b> (<קישור למוצר>), ל<שימוש ביתי / העסק> ב<עיר>.</p><ul dir=\"rtl\"><li dir=\"rtl\"><דרישה מכרעת></li><li dir=\"rtl\"><מידות עם <span dir=\"ltr\">מספרים</span>></li><li dir=\"rtl\"><כמות></li></ul><p dir=\"rtl\">מה המחיר כולל מע\"מ ומשלוח ל<עיר>, ותוך כמה זמן?</p><p dir=\"rtl\">תודה,<br><שם פרטי><br><span dir=\"ltr\"><טלפון></span></p></div>",
+    "follow_up_examples": [
+      "תודה! כמה עולה משלוח ל<עיר>?",
+      "תודה רבה. הגלגלים עם מעצורים?"
+    ],
+    "phrases": {
+      "incl_vat": "כולל מע\"מ",
+      "plus_vat": "+ מע\"מ",
+      "private_use": "לשימוש ביתי",
+      "assembled": "מגיע מורכב?",
+      "pickup": "איסוף עצמי",
+      "in_stock": "במלאי"
+    },
+    "notes": [
+      "Under ~80 words of prose. One ask: price incl. VAT delivered to the city, and lead time. Ask other facts only in a follow-up, only to vendors worth pursuing.",
+      "Name the vendor's own מק\"ט (SKU) and link the product page whenever there is one.",
+      "B2B sites usually list prices before VAT (18% from 2025); quotes come as '<price> + מע\"מ'. Normalise before comparing.",
+      "Say 'לשימוש ביתי' up front: institutional/medical suppliers often don't sell to private buyers and will say so quickly.",
+      "RTL HTML: dir=rtl on every block; wrap numbers, ranges, SKUs, URLs and phones in <span dir=\"ltr\">. Plain-text email reorders '2-3' and phone numbers.",
+      "Gmail-hosted vendor addresses (גמ\"ח-style small businesses) are common and legitimate; check the spelling against the site footer."
+    ]
+  },
+  "web_forms": {
+    "success_markers": [
+      "ההודעה נשלחה",
+      "הטופס נשלח בהצלחה",
+      "הפנייה התקבלה",
+      "תודה",
+      "/thanks"
+    ],
+    "failure_markers": [
+      "אירעה שגיאה במהלך שליחת הטופס"
+    ],
+    "consent_box_kinds": {
+      "privacy": "אני מאשר/ת את מסירת הפרטים בהתאם למדיניות הפרטיות",
+      "marketing": "...ולשימוש בהם לצרכים פרסומיים / דיוור"
+    },
+    "notes": [
+      "Elementor and Contact Form 7 (WordPress) forms are the most common and reliable.",
+      "ASP.NET 'סל הצעות מחיר' quote carts often fail with a JS alert; use the product page's enquiry form instead.",
+      "Some forms only have name + phone (+ a WhatsApp prompt); put a one-line request summary in the name field.",
+      "Submissions are usually forwarded internally and answered from another address as 'FW: הודעה חדשה מאתר ...'."
+    ]
+  }
 }
