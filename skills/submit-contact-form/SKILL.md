@@ -31,7 +31,10 @@ In order of preference:
 
 ## Filling it
 
-- Name, email, phone: the overlay's `callback_phone` and the user's name and
+- Name, email, phone: the overlay's `sender` profile (`sender.<lang>`, or a
+  named profile such as `sender.shared` when its `use_when` matches the
+  purchase, e.g. a household buying together: then its joint email goes on the
+  form so replies reach everyone), else `callback_phone` and the user's name and
   email. Never a home address, ID number or payment details.
 - Message: the `written-rfq` text cut to 2-4 lines: item or SKU, the
   deal-breaker, "price incl. VAT delivered to <city>". Mention that an email was

@@ -413,7 +413,8 @@ Private settings live outside any repo, at
 | `email.search_tool` / `email.thread_tool` / `email.send_tool` | string | Your email search, batch thread read and send tools (e.g. a Gmail MCP). |
 | `email.call_via` | string or null | As `messaging.call_via`. |
 | `voicemail.email_query` | string | Mail search query that finds voicemail-to-email messages. Omit the block if you have none. |
-| `sender.<lang>` | object | `{name, phone, email}` printed on quote request sheets, per language (e.g. `he`, `en`). |
+| `sender.<lang>` | object | `{name, phone, email}` printed on quote request sheets and used on vendor forms, per language (e.g. `he`, `en`). |
+| `sender.<profile>.<lang>` / `sender.<profile>.use_when` | object / string | Extra sender profiles, e.g. `shared` for a household buying together: its joint email goes on forms and sheets when `use_when` matches the purchase. |
 | `email.cc` | string[] | Addresses copied on every written RFQ (e.g. a partner). |
 | `email.from_name` / `email.include_signature` / `email.format` | string / bool / string | Sender display name; whether to append the mailbox signature; `html` for right-to-left languages. |
 | `contacts.search_tool` / `create_tool` / `get_tool` / `update_tool` / `call_via` / `book` | string | Address-book tools for `save-vendor-contacts`. |

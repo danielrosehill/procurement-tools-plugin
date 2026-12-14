@@ -18,7 +18,8 @@ item, requirements table, what is *not* needed, quantity and delivery, one ask.
   written separately.
 - Sender details from the user overlay, never from the plugin:
   `quote_loop.sender` = `{name, phone, email}` per language
-  (e.g. `sender.he`, `sender.en`), else `callback_phone` and ask once for name.
+  (e.g. `sender.he`, `sender.en`), or a named profile (e.g. `sender.shared.he`)
+  whose `use_when` matches the purchase; else `callback_phone` and ask once for name.
 - Template: `${CLAUDE_PLUGIN_ROOT}/template/quote-request/`:
   `quote-request.typ`, `quote-request.he.example.json` (RTL),
   `quote-request.en.example.json` (LTR).
