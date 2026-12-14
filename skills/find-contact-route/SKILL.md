@@ -18,6 +18,12 @@ and prints JSON: `emails` (with `kind` and `flags`), `whatsapp` (wa.me digits),
 `phones`, `forms` (fields, consent checkbox text, submit label), page `title`
 and visible `prices`. Read-only; it never submits.
 
+## The vendor's preferred route comes first
+
+A product-page quote button or form beats every email address below: it is the
+channel the vendor set up for quotes. Report it as the best route for a
+product-specific request; the graded email is for general queries and backup.
+
 ## Grade the routes
 
 | Grade | Meaning | Use |

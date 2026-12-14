@@ -25,8 +25,11 @@ Keep up: each link is a small, complete job, done without asking.
 3. **Fit check in one line.** If the product plainly fails a must-have (e.g. an
    open cart when a door is required), say so, and ask in the RFQ whether the
    closed version exists, rather than skipping the vendor.
-4. **Send** with `written-rfq`, naming this SKU and linking the page. If the
-   route is grade C/D, also `submit-contact-form`.
+4. **Send the vendor's way.** If the page has a quote button or product form
+   (`find-contact-route` lists forms; look for "הצעת מחיר" / "לחץ כאן" /
+   "קבלו הצעה"), use `submit-contact-form` on it, with the SKU and the
+   one-line ask. Otherwise `written-rfq` naming the SKU and linking the page.
+   Email as a backup only if the form fails or the route is doubtful.
 5. **Save** with `save-vendor-contacts`.
 6. **Log and commit** (contact log + any candidate table in the workspace).
 7. **Report** in one or two lines: vendor, product and price seen, where it was

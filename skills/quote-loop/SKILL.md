@@ -73,7 +73,9 @@ Pick by who sells it; a round can mix both.
 2. **Shortlist and dedupe:** `seller-shortlist`. Reputable sellers only,
    condition filter, exclusions, one row per operator, nobody already
    contacted.
-3. **Contact:** route per vendor with `find-contact-route`, then
+3. **Contact:** the vendor's own quote route first (product-page quote button
+   or form via `submit-contact-form`); email for general queries. Route per
+   vendor with `find-contact-route`, then
    `contact-sellers` (ask mode) or `written-rfq` (RFQ mode); doubtful addresses
    also get `submit-contact-form`. Logged at send time with the message or
    thread ID. Then `save-vendor-contacts`. Links the user drops mid-round go

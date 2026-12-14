@@ -47,6 +47,13 @@ Follow-ups are even shorter: one or two lines, only the missing fact
 - Locale `written_rfq` block: language, direction, subject pattern, template,
   VAT wording, phrases.
 
+## When not to email
+
+If the vendor's product page has a "request a quote" button or form, use
+`submit-contact-form` on that page instead: it is how the vendor wants quotes.
+Email is for general queries (several products, "do you have something like
+this"), vendors with no product form, and backups.
+
 ## Steps
 
 1. **Dedupe** against the contact log: one operator, one RFQ (sister brands and

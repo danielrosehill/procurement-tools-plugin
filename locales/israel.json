@@ -293,7 +293,10 @@
       "Elementor and Contact Form 7 (WordPress) forms are the most common and reliable.",
       "ASP.NET 'סל הצעות מחיר' quote carts often fail with a JS alert; use the product page's enquiry form instead.",
       "Some forms only have name + phone (+ a WhatsApp prompt); put a one-line request summary in the name field.",
-      "Submissions are usually forwarded internally and answered from another address as 'FW: הודעה חדשה מאתר ...'."
+      "Submissions are usually forwarded internally and answered from another address as 'FW: הודעה חדשה מאתר ...'.",
+      "Product pages often carry 'לקבלת הצעת מחיר ... לחץ כאן' / 'קבלו הצעת מחיר': use it before emailing.",
+      "Many older sites (e.g. .taf / Witango storefronts) add a numeric 'קוד אבטחה' to type: that is a CAPTCHA, hand it to the user.",
+      "Customer-database / mailing consent boxes are often pre-ticked: untick them."
     ]
   }
 }

@@ -1,6 +1,6 @@
 ---
 name: submit-contact-form
-description: Send a quote request through a vendor's website - contact form, product-page enquiry form or quote cart - in a real browser, and confirm it actually went through. Use when the vendor has no usable email, when its email is doubtful, or when the user says "use their contact form" or "do it through the website".
+description: Send a quote request the way the vendor asks for it - the product page's "request a quote" button or form, a quote cart, or a contact form - in a real browser, and confirm it went through. The default route for any request about a specific product; email is for general queries. Use whenever a product page has a quote button or form, when the vendor's email is missing or doubtful, or when the user says "use their form" or "do it through the website".
 allowed-tools: Read, Write, Edit, Bash(cat *), Bash(date *)
 ---
 
@@ -8,6 +8,14 @@ allowed-tools: Read, Write, Edit, Bash(cat *), Bash(date *)
 
 Needs a real browser tool (e.g. Claude in Chrome). Without one, give the user
 the text to paste and the form URL.
+
+## Follow the vendor's own route
+
+**If the product page has a quote button or form, that is the route.** The
+vendor built it so requests arrive tagged with the product, in their CRM, with
+the fields they need (quantity, product code). It gets answered faster and by
+the right person than an email to a general inbox. Use email only for a general
+query with no single product, or as the backup when the form fails.
 
 ## Which form
 
@@ -44,7 +52,12 @@ batched ("3 forms need a consent tick: A (privacy), B (marketing), ...").
 The user's yes is per form. If ticking is refused or blocked, leave the form
 filled, keep the tab open if the user may finish it, and rely on email.
 
-Never solve a CAPTCHA. If one appears, hand the form to the user.
+**Pre-ticked marketing boxes:** untick them unless submission needs them (then
+ask). Leaving them ticked signs the user up for mailings.
+
+Never solve a CAPTCHA or a "security code / type these digits" field
+(קוד אבטחה). Fill everything else, untick marketing, and hand the form to the
+user: name the tab, and say they only need to type the code and press send.
 
 ## Confirming it went through
 
