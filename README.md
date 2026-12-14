@@ -36,6 +36,7 @@ document, so a claim can always be traced back to where it came from.
 | --- | --- |
 | `spec-as-code` | The requirement as a versioned, machine-checkable artefact rather than prose that drifts |
 | `spec-sheet-retrieval` | The manufacturer's own datasheet, not a retailer's retyped summary of it |
+| `accessory-fit` | Which mount, case, stand or adapter fits a product you own, from that product's datasheet |
 | `product-identifiers` | Which UPC, EAN, JAN and MPN belong to the product, starting from a trading name or description |
 | `part-number-equivalence` | Whether a part number sold in one region is the same thing as the one you specced |
 | `spec-variants` | Parallel either/or bars — a budget spec and a premium spec for one purchase, versioned independently |
@@ -163,6 +164,7 @@ All model-invocable, so a subagent can reach for them mid-task.
 - **`spec-as-code`** — versioned `spec.yaml` with stable requirement ids.
 - **`spec-variants`** — parallel either/or bars for one purchase (`spec-budget.yaml`, `spec-premium.yaml`), each versioned on its own axis, with a generated diff of what actually differs. Not needed for the ordinary one-spec case.
 - **`spec-sheet-retrieval`** — the manufacturer's own documentation, with the document and revision behind every value.
+- **`accessory-fit`** — pull the owned product's spec sheet, extract the fit set (envelope, weight, mounting interface, clearances, what is absent), turn it into a fit envelope with exclusion rules, and check accessory candidates against it.
 - **`product-identifiers`** — from a trading name or description to verified UPC, EAN, JAN and MPN, by variant and market.
 - **`part-number-equivalence`** — which part numbers name the same product across regions and brands, and which look identical and are not.
 - **`evaluation-matrix`** — conformance checking against the spec: pass / fail / partial / unknown, never a score.
