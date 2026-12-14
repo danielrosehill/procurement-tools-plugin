@@ -382,6 +382,8 @@ It absorbs `israel-shopping`'s `ask-store` skill: the Hebrew template, channel o
 | `rfq-from-link` | The user drops links or phone screenshots mid-search; each becomes a complete job: read product, SKU and price, dedupe, one-line fit check, product-specific RFQ, form backup, contact saved, logged. |
 | `reverse-image-search` | Photo → model/SKU, local-language term variants (primary marked) and first local sellers via Google Lens (hl/gl biased), Bing Visual Search and Yandex. Crops and says so before uploading. |
 | `save-vendor-contacts` | Every vendor contacted becomes a deduped business card in the user's address book (overlay `contacts` tools): phones, email, website, product page, address, and a note with the ask, the quote and the status, updated as replies arrive. |
+| `quote-request-sheet` | Renders the spec brief as a one-page quote request PDF (Typst template in `template/quote-request/`, Hebrew RTL and English LTR examples) to attach to a short email: lighter than a formal RFQ, clearer than requirements in the body. Sender details come from the overlay's `sender` block. |
+| `offers-digest` | Current-state digest of a quote round: every reply (attachments too) normalised to VAT-inclusive delivered prices, fit-tested against the spec's dimensions with arithmetic, closed/declined and list-price rows, the cheapest compliant offer vs the best fit, and the one open fact per vendor. Writes `docs/offers-digest.md`. |
 | `quote-compare` | Ranks confirmed offers on total delivered price, warranty, condition, lead time, seller verdict and constraint fit; names the best option and what's still unconfirmed. |
 
 **Locale profiles** (`locales/<locale>.json`): channel order, language, business days and hours, search idiom, vendor-discovery channels (`vendor_identification`: query and commercial-word ladder, aggregators, chains, directories, trade nouns, importer lookup, warnings), reputation skill, message templates and cultural notes. Ships `israel` (WhatsApp first, Hebrew, Sun–Thu plus Friday mornings, `<item> site:il מחיר`, `israel-shopping:store-reputation`) and `default`. Add a locale by copying `default.json`.
@@ -411,6 +413,7 @@ Private settings live outside any repo, at
 | `email.search_tool` / `email.thread_tool` / `email.send_tool` | string | Your email search, batch thread read and send tools (e.g. a Gmail MCP). |
 | `email.call_via` | string or null | As `messaging.call_via`. |
 | `voicemail.email_query` | string | Mail search query that finds voicemail-to-email messages. Omit the block if you have none. |
+| `sender.<lang>` | object | `{name, phone, email}` printed on quote request sheets, per language (e.g. `he`, `en`). |
 | `email.cc` | string[] | Addresses copied on every written RFQ (e.g. a partner). |
 | `email.from_name` / `email.include_signature` / `email.format` | string / bool / string | Sender display name; whether to append the mailbox signature; `html` for right-to-left languages. |
 | `contacts.search_tool` / `create_tool` / `get_tool` / `update_tool` / `call_via` / `book` | string | Address-book tools for `save-vendor-contacts`. |

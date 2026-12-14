@@ -29,6 +29,10 @@ Target: **under ~80 words of prose** plus the spec bullets. Lessons behind this
 got partial answers; vendors answer the price and skip the rest. Ask the rest
 in the follow-up, only for the vendors whose price is worth pursuing.
 
+**More than three or four requirements?** Put them in a one-page attachment
+(`quote-request-sheet`, Hebrew RTL or English LTR) and keep the body to one
+line, "details in the attached sheet", the ask and the phone.
+
 Follow-ups are even shorter: one or two lines, only the missing fact
 ("what's delivery to Jerusalem?").
 

@@ -54,7 +54,8 @@ Pick by who sells it; a round can mix both.
 
 ## Start: "I'm looking for X in <country>"
 
-0. **Make it specific.** `spec-brief` writes the one-page requirements sheet.
+0. **Make it specific.** `spec-brief` writes the one-page requirements sheet;
+   `quote-request-sheet` renders it as a PDF to attach (RTL and LTR).
    From a photo, run `reverse-image-search` first to get a model and the local
    term. Collect 3-5 local term variants (the user often knows the trade
    word; ask once if the first searches are thin) and mark the one that returns
@@ -82,9 +83,11 @@ Pick by who sells it; a round can mix both.
    ask only for the one or two facts still missing (usually delivery cost or
    whether the deal-breaker is met), in one or two lines. Only for vendors whose
    price is worth pursuing. Chase once at most.
-6. **Compare:** `quote-compare` once two or more offers are confirmed, or when
+6. **Digest:** `offers-digest` after each batch of replies: normalised prices,
+   fit test against the spec, best deal so far, open items.
+7. **Compare:** `quote-compare` once two or more offers are confirmed, or when
    one confirmed offer might already be good enough.
-7. **Decide:** if there's a good option, put it to the user. If not (too few
+8. **Decide:** if there's a good option, put it to the user. If not (too few
    replies, all fail a constraint, prices out of budget), go back to step 1 for
    more sellers (`vendor-identification` with wider vocabulary), widening the
    search terms rather than re-contacting.

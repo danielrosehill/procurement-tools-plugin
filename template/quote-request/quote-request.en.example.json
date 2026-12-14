@@ -1,0 +1,24 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "title": "Quote request",
+  "date": "2026-12-14",
+  "ref": "QR-2026-12-01",
+  "from": {"name": "<name>", "phone": "<phone>", "email": "<email>"},
+  "item": "Lockable mesh cage trolley with door",
+  "summary": "For home storage of plastic parts bins. Very light load.",
+  "sku": "",
+  "link": "",
+  "requirements": [
+    {"label": "Casters", "value": "At least 2 braked casters", "key": true},
+    {"label": "Closing", "value": "Door with latch or bolt", "must": true},
+    {"label": "Shelves", "value": "2-3 internal shelves", "must": true},
+    {"label": "Internal depth", "value": "36 cm minimum", "must": true},
+    {"label": "Size", "value": "As compact as possible (max 80 x 72 cm footprint)", "must": false}
+  ],
+  "not_needed": ["Padlock or key lock"],
+  "logistics": {"Quantity": "1", "Delivery": "Jerusalem, as soon as possible", "Pickup": "Possible", "Buyer": "Private"},
+  "addons": ["No. 2 and No. 3 parts bins", "2 Euroboxes"],
+  "ask": "Price including VAT and delivery to Jerusalem, and lead time. If you have a matching SKU, please name it.",
+  "footer": ""
+}

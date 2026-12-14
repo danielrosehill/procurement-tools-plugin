@@ -68,6 +68,13 @@
     "browser": {
       "tool": "claude-in-chrome",
       "notes": "Real browser for contact forms, Google with hl/gl, and reverse image search."
+    },
+    "sender": {
+      "en": {
+        "name": "Your Name",
+        "phone": "+1-555-0100",
+        "email": "you@example.com"
+      }
     }
   }
 }
